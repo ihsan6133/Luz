@@ -1,0 +1,29 @@
+import query
+
+value = 'gegr'
+results = []
+
+$value: {
+    results = query(value)
+}
+
+---
+
+Window(800, 600) {
+    
+    Column {
+        Row {
+            Icon('search.png'),
+            Input(placeholder='Search for files...', $value)
+        },
+
+        HRule(),
+
+        For(res in results) {
+            Row() {
+                Icon('file_icon.png'),
+                Text(res)
+            }
+        }	
+    }
+}
